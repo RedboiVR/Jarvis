@@ -14,13 +14,14 @@ typedef struct {
 } JARVIS_RETURN_VALUES;
 
 typedef enum {
+    not_doing,                 // jarvis is not doing anything
     automatically_doing,       // jarvis is doing this with no request
     doing_under_permission,    // jarvis will ask before doing this
     manually_doing             // jarvis must be commanded to do this
 } JARVIS_PERMISSION;
 
 typedef enum {
-    not_active,                // jarvis isn't doing anything (or he's slacking)
+    not_active,                // jarvis is not active (or he's slacking)
     reviewing_command,         // jarvis is thinking about your command
     doing_command,             // jarvis is doing a command
     doing_query_about_command, // jarvis is questioning your command
@@ -57,6 +58,6 @@ JARVIS_STATE init(size_t inputs, size_t hidden, size_t per_hidden, size_t outs);
 
 layer read_outputs(JARVIS_STATE state);
 
-void kill_jarvis(JARVIS_STATE model);
+JARVIS_RETURN_STATUS kill_jarvis(JARVIS_STATE* model);
 
 #endif
