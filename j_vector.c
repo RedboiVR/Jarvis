@@ -1,4 +1,4 @@
-#include "j_matrix.h"
+#include "j_vector.h"
 #include <math.h>
 
 void j_vector_add(
