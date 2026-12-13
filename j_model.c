@@ -97,3 +97,11 @@ JARVIS_RETURN_STATUS kill_jarvis(JARVIS_STATE* state){
 
     return Successful;
 }
+
+layer get_outputs(const JARVIS_STATE* state){
+    if (state == NULL) {
+        return NULL;
+    }
+
+    return state->outputs;
+}

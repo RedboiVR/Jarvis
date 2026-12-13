@@ -56,7 +56,7 @@ typedef struct {
 
 JARVIS_STATE init(size_t inputs, size_t hidden, size_t per_hidden, size_t outs);
 
-layer read_outputs(JARVIS_STATE state);
+layer get_outputs(const JARVIS_STATE* state);
 
 JARVIS_RETURN_STATUS kill_jarvis(JARVIS_STATE* model);
 
