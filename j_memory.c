@@ -1,3 +1,4 @@
+#include "j_model.h"
 #include "j_memory.h"
 #include <stdlib.h>
 #include <string.h>
@@ -35,4 +36,17 @@ JARVIS_RETURN_STATUS j_memory_add_chat(JARVIS_STATE* state, string chat){
 
 JARVIS_RETURN_STATUS j_memory_clear(JARVIS_STATE* state){
     if (state == NULL) return Failure;
+
+    JARVIS_MEMORY* memory = &state->memory;
+
+    for (size_t i=0; i<memory->count; i++) {
+        free(memory->chats[i]);
+        memory->chats[i] = NULL;
+    }
+    free(memory->chats);
+    memory->chats = NULL;
+    memory->count = 0;
+    memory->cap = 0;
+
+    return Successful;
 }

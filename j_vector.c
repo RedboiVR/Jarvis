@@ -45,12 +45,10 @@ JARVIS_RETURN_STATUS j_vector_div(
     size_t count
 ){
     for (size_t i=0; i<count; i++){
-        if (b[i] == 0.0f) {
-            for (size_t x=0; x<i; x++){
-                result[x] = 0.0f;
-            }
-            return Failure;
-        }
+        if (b[i] == 0.0f) return Failure;
+    }
+
+    for (size_t i=0; i<count; i++){
         result[i] = a[i] / b[i];
     }
 

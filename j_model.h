@@ -7,6 +7,7 @@
 #include "j_status.h"
 #include <stddef.h>
 
+// not used but i could not care less so far
 typedef struct {
     void** values;
     size_t count;
@@ -33,8 +34,23 @@ typedef float* layer;
 typedef layer* bunch_of_layers;
 
 typedef struct {
+    size_t layer_count;
+    size_t* layer_sizes;
+} JARVIS_STRUCTURE;
+
+typedef struct {
+    bunch_of_layers layers;
+    float* weights;
+    float* biases;
+} JARVIS_PARAMETERS;
+
+typedef struct JARVIS_STATE {
     // constructor reporter
     const JARVIS_RETURN_STATUS reporter;
+
+    // network thingies
+    JARVIS_STRUCTURE structure;
+    JARVIS_PARAMETERS parameters;
 
     // layers
     layer                      inputs;
@@ -51,7 +67,7 @@ typedef struct {
     JARVIS_PERMISSION          permission;
     JARVIS_ACTIVITY            activity;
     JARVIS_MEMORY              memory;
-    JARVIS_RETURN_VALUES       values;
+    void*                      values;
 } JARVIS_STATE;
 
 JARVIS_STATE init(size_t inputs, size_t hidden, size_t per_hidden, size_t outs);

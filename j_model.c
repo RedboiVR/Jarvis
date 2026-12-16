@@ -61,13 +61,16 @@ JARVIS_STATE init(size_t inputs, size_t hidden, size_t per_hidden, size_t outs){
         .permission = not_doing,
         .activity = not_active,
         .memory = (JARVIS_MEMORY){0}, // fill out later...
-        .values = (JARVIS_RETURN_VALUES){0} // fill out later...
+        .values = NULL
     };
 }
 
 // frees memory then zeroes everything within the jarvis state
 JARVIS_RETURN_STATUS kill_jarvis(JARVIS_STATE* state){
     if (state == NULL) return Failure;
+    if (j_memory_clear(state) != Successful) return Failure;
+    free(state->memory.chats);
+    state->memory = (JARVIS_MEMORY){0};
 
     // free hidden layers
     for (size_t i=0; i<state->hidden_layers_count; i++){
@@ -91,9 +94,7 @@ JARVIS_RETURN_STATUS kill_jarvis(JARVIS_STATE* state){
     state->activity = not_active;
     state->permission = not_doing;
 
-    // todo free these once they become allocated
-    state->memory = (JARVIS_MEMORY){0};
-    state->values = (JARVIS_RETURN_VALUES){0};
+    state->values = NULL;
 
     return Successful;
 }

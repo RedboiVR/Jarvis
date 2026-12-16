@@ -1,8 +1,10 @@
 #ifndef MEMORY
 #define MEMORY
 
-#include "j_model.h"
 #include "j_status.h"
+
+// this is basically to prevent circular dependency
+typedef struct JARVIS_STATE JARVIS_STATE;
 
 typedef char* string;
 typedef string* memory;
